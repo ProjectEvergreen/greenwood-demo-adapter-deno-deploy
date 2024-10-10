@@ -1,0 +1,34 @@
+{
+  "name": "greenwood-demo-adapter-deno-deploy",
+  "version": "1.0.0",
+  "description": "A demonstration repo for deploying a full-stack Greenwood app with Deno and Deploy",
+  "homepage": "https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy#readme",
+  "author": "Owen Buckley <owen@thegreenhouse.io>",
+  "license": "ISC",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy.git"
+  },
+  "keywords": [
+    "Greenwood",
+    "Deno",
+    "Deno Deploy",
+    "WCC",
+    "Web Components",
+    "Serverless",
+    "Edge",
+    "SSR"
+  ],
+  "scripts": {
+    "clean": "rimraf public .greenwood .vercel",
+    "dev": "greenwood develop",
+    "build": "greenwood build",
+    "serve": "greenwood build && greenwood serve",
+    "start": "npm run serve"
+  },
+  "devDependencies": {
+    "@greenwood/cli": "~0.30.0-alpha.6",
+    "rimraf": "^5.0.0"
+  }
+}
