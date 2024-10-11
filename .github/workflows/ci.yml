@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+    branches: main
+
+jobs:
+  deploy:
+    name: CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v3
+
+      - name: Install Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v2.x
+
+      - name: Patch Greenwood
+        run: "deno task patch"
+
+      - name: Build step
+        run: "deno task build"

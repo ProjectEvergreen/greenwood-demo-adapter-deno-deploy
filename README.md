@@ -8,6 +8,7 @@ To run locally
 1. Install Deno >= `2.x`
 1. Clone the repo
 1. Run `deno install`
+1. Run `deno task patch`
 
 You can now run these npm scripts
 - `deno task dev` - Start the demo with Greenwood local dev server
