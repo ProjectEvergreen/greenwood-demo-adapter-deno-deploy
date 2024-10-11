@@ -1,4 +1,4 @@
-import { renderFromHTML } from 'wc-compiler';
+import { renderFromHTML } from 'npm:wc-compiler';
 import { getProducts } from '../../services/products.js';
 
 export async function handler(request) {
