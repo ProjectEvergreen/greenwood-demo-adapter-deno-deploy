@@ -1,3 +1,3 @@
-import type { Config } from '@greenwood/cli';
+import type { Config } from "@greenwood/cli";
 
 export default {} satisfies Config;

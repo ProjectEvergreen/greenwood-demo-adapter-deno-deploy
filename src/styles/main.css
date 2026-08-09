@@ -1,4 +1,5 @@
-:root, :host {
+:root,
+:host {
   --color-white: white;
   --color-accent: #3c384d;
 }
@@ -12,7 +13,8 @@ body {
   background: #fbfbfb;
 }
 
-header, footer {
+header,
+footer {
   color: var(--color-white);
   background-color: rgb(25, 42, 39);
   text-align: center;
@@ -93,7 +95,7 @@ article {
   margin: 2rem 0;
 }
 
-@media(max-width: 768px) {
+@media (max-width: 768px) {
   button {
     margin: 10px;
   }

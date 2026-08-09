@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" prefix="og:http://ogp.me/ns#">
-
   <head>
-    <title>Greenwood Demo - Vercel Adapter</title>
+    <title>Greenwood + Deno + Deno Adapter</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="/favicon.ico"/>
-    <link rel="icon" href="/favicon.ico"/>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro">
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Source+Sans+Pro">
     <link rel="stylesheet" href="../styles/main.css">
-    <script type="module" src="./components/card.js"></script>
-    <script type="module" src="./components/modal.js"></script>
+    <script type="module" src="./components/card/card.ts"></script>
+    <script type="module" src="./components/modal/modal.ts"></script>
   </head>
 
   <body>
@@ -20,7 +20,9 @@
         <ul>
           <li><a href="/">Home</a> | </li>
           <li><a href="/products/">Products</a> | </li>
-          <li><a href="/search/">Search</a></li>
+          <li><a href="/search/">Search</a> | </li>
+          <li><a href="/admin/">Admin</a> | </li>
+          <li><a href="/blog/first-post/">Blog</a></li>
         </ul>
       </nav>
     </header>
@@ -28,8 +30,8 @@
     <main>
       <h1>Demos</h1>
       <p>This is a
-        <a href="https://github.com/ProjectEvergreen/greenwood-demo-adapter-vercel" title="Link to demonstration repo">Greenwood demonstration repo</a>
-        showcasing various features deployed to and running on Vercel serverless functions.
+        <a href="https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy" title="Link to demonstration repo">Greenwood demonstration repo</a>
+        showcasing various features deployed to and running on Deno Deploy serverless functions.
       </p>
       <output for="page"></output>
     </main>
@@ -39,7 +41,5 @@
     </footer>
 
     <app-modal></app-modal>
-
   </body>
-
 </html>
