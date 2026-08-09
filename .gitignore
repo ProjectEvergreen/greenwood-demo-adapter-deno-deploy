@@ -1,4 +1,5 @@
 .deno-deploy/
 .greenwood/
+.vscode/
 node_modules/
 public/
