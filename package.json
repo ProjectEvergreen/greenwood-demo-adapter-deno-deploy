@@ -1,7 +1,7 @@
 {
   "name": "greenwood-demo-adapter-deno-deploy",
   "version": "1.0.0",
-  "description": "A demonstration repo for deploying a full-stack Greenwood app with Deno and Deploy",
+  "description": "A demonstration repo for deploying a full-stack Greenwood app with Deno and Deno Deploy",
   "homepage": "https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy#readme",
   "author": "Owen Buckley <owen@thegreenhouse.io>",
   "license": "ISC",
@@ -21,14 +21,14 @@
     "SSR"
   ],
   "scripts": {
-    "clean": "rimraf public .greenwood .vercel",
     "dev": "greenwood develop",
     "build": "greenwood build",
-    "serve": "greenwood build && greenwood serve",
-    "start": "npm run serve"
+    "serve": "greenwood serve"
+  },
+  "dependencies": {
+    "wc-compiler": "^0.22.2"
   },
   "devDependencies": {
-    "@greenwood/cli": "~0.30.0-alpha.6",
-    "rimraf": "^5.0.0"
+    "@greenwood/cli": "~0.35.0-alpha.0"
   }
 }
