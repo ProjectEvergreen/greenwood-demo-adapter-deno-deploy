@@ -1,0 +1,22 @@
+name: CI
+
+on: [pull_request]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x # Latest stable Deno
+          cache: true # Cache dependencies between runs
+
+      - run: deno ci
+
+      - run: deno fmt --check
+      - run: deno check --unstable-tsgo
+      - run: deno lint
+
+      - run: deno task build
