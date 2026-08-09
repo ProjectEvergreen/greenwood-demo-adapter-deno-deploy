@@ -5,8 +5,8 @@ interface HandlerProps {
   };
 }
 
-// TODO: figure out type signature here
-// @ts-expect-error
+// TODO
+// @ts-expect-error - figure out type signature here
 export async function handler(request, { params }: HandlerProps) {
   if (params?.type !== "event") {
     return new Response("Not Found", { status: 404 });

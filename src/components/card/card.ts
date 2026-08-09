@@ -6,7 +6,7 @@ export default class Card extends HTMLElement {
       },
     });
 
-    window.dispatchEvent(itemSelectedEvent);
+    globalThis.dispatchEvent(itemSelectedEvent);
   }
 
   connectedCallback() {
