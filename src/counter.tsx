@@ -20,9 +20,9 @@ export default class Counter extends HTMLElement {
 
     return (
       <div>
-        <button onclick={() => this.count.set(this.count.get() - 1)}> -</button>
+        <button type="button" onclick={() => this.count.set(this.count.get() - 1)}> -</button>
         <span>You have clicked {count.get()} times</span>
-        <button onclick={() => this.count.set(this.count.get() + 1)}> +</button>
+        <button type="button" onclick={() => this.count.set(this.count.get() + 1)}> +</button>
       </div>
     );
   }
