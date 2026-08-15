@@ -36,9 +36,7 @@
           const html = await fetch(`/api/fragment?offset=${offset}&limit=10`).then(
             (resp) => resp.text(),
           );
-          const fragment = new DOMParser().parseFromString(html, "text/html", {
-            includeShadowRoots: true,
-          });
+          const fragment = Document.parseHTMLUnsafe(html);
 
           document.getElementById("load-products-output").insertAdjacentHTML(
             "beforeend",
