@@ -9,8 +9,8 @@ export default class Counter extends HTMLElement {
   }
 
   connectedCallback() {
-    if(!this.shadowRoot) {
-      this.attachShadow({ mode: 'open'});
+    if (!this.shadowRoot) {
+      this.attachShadow({ mode: "open" });
       this.render();
     }
   }
@@ -20,12 +20,22 @@ export default class Counter extends HTMLElement {
 
     return (
       <div>
-        <button type="button" onclick={() => this.count.set(this.count.get() - 1)}> -</button>
+        <button
+          type="button"
+          onclick={() => this.count.set(this.count.get() - 1)}
+        >
+          -
+        </button>
         <span>You have clicked {count.get()} times</span>
-        <button type="button" onclick={() => this.count.set(this.count.get() + 1)}> +</button>
+        <button
+          type="button"
+          onclick={() => this.count.set(this.count.get() + 1)}
+        >
+          +
+        </button>
       </div>
     );
   }
 }
 
-customElements.define('app-counter', Counter);
+customElements.define("app-counter", Counter);
