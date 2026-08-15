@@ -1,6 +1,9 @@
+import { html, LitElement, unsafeCSS } from "lit";
+import { customElement, state } from "lit/decorators.js";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
+// CSS imports not supported in Deno Deploy yet
+// import sheet from "./modal.css" with { type: "css" };
 import styles from "./modal.css?type=text";
-
-const template = document.createElement("template");
 
 /**
  * An event that's fired when the modal content needs to be updated
@@ -16,45 +19,45 @@ export class UpdateModalEvent extends Event {
   }
 }
 
-template.innerHTML = `
-  <style>
-    ${styles}
-  </style>
-  <dialog>
-    <h3 id="content"></h3>
-    <button autofocus>Close</button>
-  </dialog>
-`;
+@customElement("app-modal")
+export class Modal extends LitElement {
+  @state()
+  accessor content: string = "";
 
-export default class Modal extends HTMLElement {
-  updateModal(detail: CustomEvent<UpdateModalEvent>["detail"]) {
-    console.log(`selected item is => ${detail.content}`);
-    const modal = this.shadowRoot.querySelector("dialog");
+  static styles = [unsafeCSS(styles)];
 
-    modal.querySelector("#content").textContent = detail.content;
-    modal.showModal();
+  updateModal(content: string) {
+    console.log(`selected item is => ${content}`);
+    const dialog = this?.shadowRoot?.querySelector("dialog");
+
+    this.content = content;
+
+    dialog?.showModal();
   }
 
   connectedCallback() {
-    if (!this.shadowRoot) {
-      this.attachShadow({ mode: "open" });
-      this.shadowRoot.appendChild(template.content.cloneNode(true));
-    }
+    super.connectedCallback();
 
-    // setup event handlers for updating and closing the dialog
-    globalThis.addEventListener(
-      "update-modal",
-      (event: CustomEvent<UpdateModalEvent>) => {
-        this.updateModal(event.detail);
-      },
-    );
-
-    const modal = this.shadowRoot.querySelector("dialog");
-
-    modal.querySelector("button").addEventListener("click", () => {
-      modal.close();
+    globalThis.addEventListener("update-modal", (event: UpdateModalEvent) => {
+      this.updateModal(event.content);
     });
   }
-}
 
-customElements.define("app-modal", Modal);
+  firstUpdated() {
+    const button = this?.shadowRoot?.querySelector("button");
+    const dialog = this?.shadowRoot?.querySelector("dialog");
+
+    button?.addEventListener("click", () => dialog?.close());
+  }
+
+  render() {
+    const { content } = this;
+
+    return html`
+      <dialog>
+        <h3 id="content">${unsafeHTML(content)}</h3>
+        <button autofocus>Close</button>
+      </dialog>
+    `;
+  }
+}

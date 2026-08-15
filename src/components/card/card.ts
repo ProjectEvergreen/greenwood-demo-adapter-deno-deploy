@@ -1,39 +1,55 @@
+import { html, LitElement, unsafeCSS } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { UpdateModalEvent } from "../modal/modal.ts";
+// CSS imports not supported in Deno Deploy yet
+// import sheet from "./card.css" with { type: "css" };
 import styles from "./card.css?type=text";
 
-export default class Card extends HTMLElement {
-  selectItem() {
-    const itemSelectedEvent = new CustomEvent("update-modal", {
-      detail: {
-        content: `You selected the "${this.title}"`,
-      },
-    });
+@customElement("app-card")
+export class Card extends LitElement {
+  @property()
+  accessor title: string = "";
 
-    globalThis.dispatchEvent(itemSelectedEvent);
+  @property()
+  accessor thumbnail: string = "";
+
+  @property()
+  accessor id: string = "";
+
+  static styles = [unsafeCSS(styles)];
+
+  constructor() {
+    super();
+
+    this.title;
+    this.thumbnail;
+    this.id;
   }
 
-  connectedCallback() {
-    if (!this.shadowRoot) {
-      const thumbnail = this.getAttribute("thumbnail");
-      const title = this.getAttribute("title");
-      const id = this.getAttribute("id");
-      const template = document.createElement("template");
-      const link = id ? `<a href="/product/${id}/">View Item Details</a>` : "";
+  selectItem() {
+    const content = `You selected the "${this.title}"`;
 
-      template.innerHTML = `
-        <style>
-          ${styles}
-        </style>
-        <div>
-          <h3>${title}</h3>
-          <img src="${thumbnail}" alt="${title}" loading="lazy" width="100%">
-          ${link}
-          <button onclick="this.getRootNode().host.selectItem()">Preview Item Details</button>
-        </div>
-      `;
-      this.attachShadow({ mode: "open" });
-      this.shadowRoot.appendChild(template.content.cloneNode(true));
+    globalThis.dispatchEvent(new UpdateModalEvent(content));
+  }
+
+  render() {
+    const { title, thumbnail, id } = this;
+
+    if (!title && !thumbnail) {
+      return;
     }
+
+    const link = id
+      ? html`<a href="/product/${id}/">View Item Details</a>`
+      : "";
+
+    return html`
+      <div>
+        <h3>${title}</h3>
+        <img src="${thumbnail}" alt="${title}" loading="lazy" width="100%">
+        ${link}
+        <button @click="${this.selectItem}">View Item Details</button>
+      </div>
+    `;
   }
 }
-
-customElements.define("app-card", Card);

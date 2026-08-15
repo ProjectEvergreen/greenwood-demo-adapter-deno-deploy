@@ -1,9 +1,16 @@
-import { renderFromHTML } from "wc-compiler";
+import "@lit-labs/ssr-dom-shim/register-css-hook.js";
+import { render } from "@lit-labs/ssr";
+import { collectResult } from "@lit-labs/ssr/lib/render-result.js";
+import { html } from "lit";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { getProducts } from "../../services/products.ts";
+import "../../components/card/card.ts";
+
+export const isolation = true;
 
 export async function handler(request: Request) {
   const formData = await request.formData();
-  const term = (formData.has("term") ? formData.get("term") : "") as string;
+  const term = formData.has("term") ? formData.get("term") as string : "";
   const products = (await getProducts())
     .filter((product) => {
       return term !== "" &&
@@ -14,11 +21,10 @@ export async function handler(request: Request) {
   if (products.length === 0) {
     body = "No results found.";
   } else {
-    const { html } = await renderFromHTML(
-      `
-      ${
+    body = await collectResult(render(html`
+      ${unsafeHTML(
         products.map((item, idx) => {
-          const { id, title, thumbnail } = item;
+          const { title, thumbnail, id } = item;
 
           return `
             <app-card
@@ -27,15 +33,9 @@ export async function handler(request: Request) {
               thumbnail="${thumbnail}"
             ></app-card>
           `;
-        }).join("")
-      }
-    `,
-      [
-        new URL("../../components/card/card.ts", import.meta.url),
-      ],
-    );
-
-    body = html;
+        }).join(""),
+      )}
+    `));
   }
 
   return new Response(body, {
