@@ -1,7 +1,6 @@
 import { getMessage } from "../../services/message.ts";
 
-// deno-lint-ignore require-await
-export async function handler(request: Request) {
+export function handler(request: Request) {
   const params = new URLSearchParams(
     request.url.slice(request.url.indexOf("?")),
   );
