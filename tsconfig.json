@@ -9,6 +9,8 @@
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "noImplicitAny": true,
+    "jsx": "preserve",
+    "jsxImportSource": "wc-compiler",
     "types": ["node"]
   },
   "exclude": [

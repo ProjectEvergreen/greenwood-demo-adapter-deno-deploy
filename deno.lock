@@ -14,10 +14,12 @@
     "jsr:@std/streams@^1.1.2": "1.1.2",
     "npm:@greenwood/cli@0.35": "0.35.0_@rollup+wasm-node@4.62.3",
     "npm:@greenwood/plugin-adapter-deno-deploy@0.35": "0.35.0_@greenwood+cli@0.35.0",
+    "npm:@greenwood/plugin-import-jsx@0.35.0": "0.35.0_@greenwood+cli@0.35.0",
     "npm:@greenwood/plugin-import-text@0.35": "0.35.0_@greenwood+cli@0.35.0",
     "npm:@jsr/std__assert@1.0.19": "1.0.19",
     "npm:@rollup/wasm-node@^4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
+    "npm:signal-polyfill@~0.2.2": "0.2.2",
     "npm:wc-compiler@0.24": "0.24.0"
   },
   "jsr": {
@@ -99,6 +101,15 @@
       "integrity": "sha512-hG8AyfE1HpkKD4p4rIUyF2mY5zIrG86IuyGap2Z0j9v93Lqv0v2sy8rlB/QkzAE5xRzsycsYfuUfzVt/YVVQtw==",
       "dependencies": [
         "@greenwood/cli"
+      ]
+    },
+    "@greenwood/plugin-import-jsx@0.35.0_@greenwood+cli@0.35.0": {
+      "integrity": "sha512-YvqPnp6JqRSrzQGNHF4+WNNjsE4MPHm/o81D68fyIF2Ckg8eGAph0yUFOVf0k56htgiOgAtmg5sVkoH2jTeJtw==",
+      "dependencies": [
+        "@greenwood/cli",
+        "astring",
+        "node-html-parser",
+        "wc-compiler"
       ]
     },
     "@greenwood/plugin-import-text@0.35.0_@greenwood+cli@0.35.0": {
@@ -1310,10 +1321,12 @@
       "dependencies": [
         "npm:@greenwood/cli@0.35",
         "npm:@greenwood/plugin-adapter-deno-deploy@0.35",
+        "npm:@greenwood/plugin-import-jsx@0.35.0",
         "npm:@greenwood/plugin-import-text@0.35",
         "npm:@jsr/std__assert@1.0.19",
         "npm:@rollup/wasm-node@^4.62.3",
         "npm:@types/node@^24.12.0",
+        "npm:signal-polyfill@~0.2.2",
         "npm:wc-compiler@0.24"
       ]
     }

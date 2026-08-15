@@ -6,12 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="icon" href="/favicon.ico" />
-
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Source+Sans+Pro">
-    <link rel="stylesheet" href="../styles/main.css">
-    <script type="module" src="./components/card/card.ts"></script>
-    <script type="module" src="./components/modal/modal.ts"></script>
+    <script type="module" src="./counter.tsx"></script>
   </head>
 
   <body>
@@ -34,13 +29,13 @@
         <a href="https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy" title="Link to demonstration repo">Greenwood demonstration repo</a>
         showcasing various features deployed to and running on Deno Deploy serverless functions.
       </p>
-      <output for="page"></output>
+
+
+      <app-counter></app-counter>
     </main>
 
     <footer>
       <a href="https://www.greenwoodjs.io/">Greenwood</a>
     </footer>
-
-    <app-modal></app-modal>
   </body>
 </html>
