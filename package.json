@@ -21,8 +21,8 @@
     "SSR"
   ],
   "scripts": {
-    "dev": "greenwood develop",
-    "build": "greenwood build",
+    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --import npm:@greenwood/cli/runtime/deno/register ./node_modules/@greenwood/cli/src/bin.js develop",
+    "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/runtime/deno/register ./node_modules/@greenwood/cli/src/bin.js build",
     "serve": "greenwood serve",
     "patch": "deno run --allow-read --allow-write patch.ts",
     "diff": "deno run --allow-read --allow-env --allow-run=git patch.ts --diff"
@@ -32,6 +32,8 @@
   },
   "devDependencies": {
     "@greenwood/cli": "~0.35.0-alpha.0",
+    "@greenwood/plugin-import-raw": "0.35.0-alpha.0",
+    "@rollup/wasm-node": "4.62.3",
     "@types/node": "^24.12.0"
   }
 }
