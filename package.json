@@ -23,7 +23,9 @@
   "scripts": {
     "dev": "greenwood develop",
     "build": "greenwood build",
-    "serve": "greenwood serve"
+    "serve": "greenwood serve",
+    "patch": "deno run --allow-read --allow-write patch.ts",
+    "diff": "deno run --allow-read --allow-env --allow-run=git patch.ts --diff"
   },
   "dependencies": {
     "wc-compiler": "^0.22.2"
