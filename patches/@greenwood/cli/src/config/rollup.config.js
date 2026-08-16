@@ -1,12 +1,22 @@
 // @ts-nocheck
 import fs from "node:fs";
+import { builtinModules } from "node:module";
 import path from "node:path";
 import { checkResourceExists, normalizePathnameForWindows } from "../lib/resource-utils.js";
 import { nodeResolve } from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
+import terser from "@rollup/plugin-terser";
 import * as acorn from "acorn";
 import * as walk from "acorn-walk";
 import { ACORN_OPTIONS } from "@greenwood/cli/src/lib/parsing-utils.js";
+
+console.log({builtinModules});
+
+// ConstructableStylesheets, JSON Modules
+const externalizedResources = ["css", "json"];
+
+// one-time conversion of tje builtins array to a Set for quicker lookup 
+const NODE_BUILTINS = new Set(builtinModules);
 
 // https://github.com/rollup/rollup/issues/2121
 // would be nice to get rid of this
@@ -14,19 +24,28 @@ function cleanRollupId(id = "") {
   return id.replace("\x00", "").replace("?commonjs-proxy", "");
 }
 
-// ConstructableStylesheets, JSON Modules
-const externalizedResources = ["css", "json"];
+// support node export conditions for SSR pages + API routes
+// https://github.com/ProjectEvergreen/greenwood/issues/1118
+// https://github.com/rollup/plugins/issues/362#issuecomment-873448461
+function getNodeResolvePluginDefaultOptions() {
+  return {
+    exportConditions: ["node"],
+    preferBuiltins: true,
+  };
+}
 
-// TODO: Provide the Rollup build target (browser, API, or SSR) as context so custom plugins
-// can scope their behavior to the bundles they support.
-function getRollupPlugins(compilation, { includeGreenwoodDefaults = true } = {}) {
-  return compilation.config.plugins
-    .filter(
-      (plugin) =>
-        plugin.type === "rollup" && (includeGreenwoodDefaults || !plugin.isGreenwoodDefaultPlugin),
-    )
-    .map((plugin) => plugin.provider(compilation))
-    .flat();
+function prefixNodeBuiltins() {
+  return {
+    name: "greenwood-prefix-node-builtins",
+    resolveId(id) {
+      if (!id.startsWith("node:") && NODE_BUILTINS.has(id)) {
+        return {
+          id: `node:${id}`,
+          external: true,
+        };
+      }
+    },
+  };
 }
 
 function greenwoodResourceLoader(compilation, browser = false) {
@@ -676,7 +695,15 @@ const getRollupConfigForBrowserScripts = async (compilation) => {
   const input = [...compilation.resources.values()]
     .filter((resource) => resource.type === "script")
     .map((resource) => normalizePathnameForWindows(resource.sourcePathURL).replace(/%20/g, " "));
-  const rollupPlugins = getRollupPlugins(compilation);
+  const minify = compilation.config.optimization !== "none" ? [terser()] : [];
+  const customRollupPlugins = compilation.config.plugins
+    .filter((plugin) => {
+      return plugin.type === "rollup";
+    })
+    .map((plugin) => {
+      return plugin.provider(compilation);
+    })
+    .flat();
 
   return [
     {
@@ -694,10 +721,12 @@ const getRollupConfigForBrowserScripts = async (compilation) => {
       },
       plugins: [
         greenwoodResourceLoader(compilation, true),
+        nodeResolve(),
         greenwoodSyncPageResourceBundlesPlugin(compilation),
         greenwoodSyncImportAttributes(compilation),
         greenwoodImportMetaUrl(compilation),
-        ...rollupPlugins,
+        ...minify,
+        ...customRollupPlugins,
       ],
       context: "window",
       onwarn: (errorObj) => {
@@ -755,16 +784,11 @@ const getRollupConfigForApiRoutes = async (compilation) => {
           // support node export conditions for API routes
           // https://github.com/ProjectEvergreen/greenwood/issues/1118
           // https://github.com/rollup/plugins/issues/362#issuecomment-873448461
-          nodeResolve({
-            exportConditions: ["node"],
-            preferBuiltins: true,
-          }),
+          nodeResolve(getNodeResolvePluginDefaultOptions()),
           commonjs(),
           greenwoodImportMetaUrl(compilation),
           greenwoodSyncApiRoutesOutputPath(compilation),
-          // Greenwood's default Rollup plugins optimize browser assets and can break server
-          // bundles (for example, Terser mangles class names used by wc-compiler).
-          ...getRollupPlugins(compilation, { includeGreenwoodDefaults: false }),
+          prefixNodeBuiltins()
         ],
         onwarn: (errorObj) => {
           const { code, message } = errorObj;
@@ -807,15 +831,11 @@ const getRollupConfigForSsrPages = async (compilation, inputs) => {
         // support node export conditions for SSR pages
         // https://github.com/ProjectEvergreen/greenwood/issues/1118
         // https://github.com/rollup/plugins/issues/362#issuecomment-873448461
-        nodeResolve({
-          exportConditions: ["node"],
-          preferBuiltins: true,
-        }),
+        nodeResolve(getNodeResolvePluginDefaultOptions()),
         commonjs(),
         greenwoodImportMetaUrl(compilation),
         greenwoodSyncSsrEntryPointsOutputPaths(compilation),
-        // Keep server bundles limited to user-provided plugins, such as adapter resolvers.
-        ...getRollupPlugins(compilation, { includeGreenwoodDefaults: false }),
+        prefixNodeBuiltins()
       ],
       onwarn: (errorObj) => {
         const { code, message } = errorObj;

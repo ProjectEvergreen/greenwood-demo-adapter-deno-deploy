@@ -1,25 +1,7 @@
 import fs from "node:fs/promises";
-import { builtinModules } from "node:module";
 import { getDynamicPages } from "@greenwood/cli/src/lib/graph-utils.js";
 
 const ADAPTER_OUTPUT_DIR = ".deno-deploy";
-const NODE_BUILTINS = new Set(
-  builtinModules.map((specifier) => specifier.replace(/^node:/, "")),
-);
-
-function prefixNodeBuiltins() {
-  return {
-    name: "deno-prefix-node-builtins",
-    resolveId: {
-      order: "pre",
-      handler(specifier) {
-        if (NODE_BUILTINS.has(specifier)) {
-          return { id: `node:${specifier}`, external: true };
-        }
-      },
-    },
-  };
-}
 
 function generateServer(apiRoutes, dynamicPages, outputDir, serveStatic) {
   const imports = [];
@@ -119,16 +101,10 @@ async function denoDeployAdapter(compilation, options) {
 
 /**
  * @type {(options?: { static?: boolean }) => [
- *   import("@greenwood/cli").RollupPlugin,
- *   import("@greenwood/cli").AdapterPlugin
+ *   import("@greenwood/cli").RollupPlugin
  * ]}
  */
 const greenwoodPluginAdapterDenoDeploy = (options = {}) => [
-  {
-    type: "rollup",
-    name: "plugin-adapter-deno-deploy:rollup",
-    provider: () => [prefixNodeBuiltins()],
-  },
   {
     type: "adapter",
     name: "plugin-adapter-deno-deploy",
