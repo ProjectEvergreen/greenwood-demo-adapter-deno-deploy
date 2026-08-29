@@ -1,6 +1,6 @@
 /// <reference lib="deno.ns" />
 import module from "node:module";
-import { initializeLoader } from "../loader.js";
+import { getLoaderHooks } from "../loader.js";
 import { startLoaderWorker } from "../worker.js";
 import { denoLoaderHooks } from "./hooks.js";
 
@@ -9,7 +9,7 @@ const loaderReady = (() => {
   // Deno compatibility before initializing the Greenwood loader engine.
   module.registerHooks(denoLoaderHooks);
 
-  return initializeLoader();
+  return getLoaderHooks();
 })();
 
 // Deno can drop messages sent before a worker attaches its listener, so start
