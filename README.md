@@ -8,16 +8,19 @@ deploy.
 ### Basic Commands
 
 To start the dev server, run:
+
 ```sh
 deno task dev
 ```
 
 To generate a production build, run:
+
 ```sh
 deno task build
 ```
 
 To serve a production build, run:
+
 ```sh
 deno task serve
 ```
