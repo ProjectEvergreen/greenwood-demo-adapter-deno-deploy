@@ -14,6 +14,7 @@
     "jsr:@std/streams@^1.1.2": "1.1.2",
     "npm:@greenwood/cli@~0.35.0-alpha.1": "0.35.0-alpha.1",
     "npm:@greenwood/plugin-import-raw@0.35.0-alpha.1": "0.35.0-alpha.1_@greenwood+cli@0.35.0-alpha.1",
+    "npm:@jsr/std__assert@1.0.19": "1.0.19",
     "npm:@rollup/wasm-node@4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
     "npm:wc-compiler@~0.22.2": "0.22.2"
@@ -125,6 +126,17 @@
         "@jridgewell/resolve-uri",
         "@jridgewell/sourcemap-codec"
       ]
+    },
+    "@jsr/std__assert@1.0.19": {
+      "integrity": "sha512-pEj6RPkGbqlgRmyKwATp4cUs6+ijxtdrv3bq8v1d2I2CEcMEyPaO8cVKro61wGRDH4cNg8Zx6haztvK/9m7gkA==",
+      "dependencies": [
+        "@jsr/std__internal"
+      ],
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__assert/1.0.19.tgz"
+    },
+    "@jsr/std__internal@1.0.14": {
+      "integrity": "sha512-JT8b/t40WcR9q0GDwRZUooY7aXeXnFal8iidE/5TckdAFtvpVAsaJ71/Xgf1SfoChs41s6CZkuCYM8toaNgdvA==",
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__internal/1.0.14.tgz"
     },
     "@napi-rs/lzma-linux-x64-gnu@1.5.1": {
       "integrity": "sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==",
@@ -1288,6 +1300,7 @@
       "dependencies": [
         "npm:@greenwood/cli@~0.35.0-alpha.1",
         "npm:@greenwood/plugin-import-raw@0.35.0-alpha.1",
+        "npm:@jsr/std__assert@1.0.19",
         "npm:@rollup/wasm-node@4.62.3",
         "npm:@types/node@^24.12.0",
         "npm:wc-compiler@~0.22.2"

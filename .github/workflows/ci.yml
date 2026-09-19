@@ -15,8 +15,8 @@ jobs:
 
       - run: deno ci && deno task patch
 
-      - run: deno fmt --check
-      - run: deno check --unstable-tsgo
-      - run: deno lint
+      - run: deno task format:check && deno task lint && deno check --unstable-tsgo
+
+      - run: deno task test
 
       - run: deno task build
