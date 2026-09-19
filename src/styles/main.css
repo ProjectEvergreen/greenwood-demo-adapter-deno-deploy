@@ -86,6 +86,19 @@ article {
   margin: 4rem 0;
 }
 
+.runtime-output {
+  display: block;
+  box-sizing: border-box;
+  width: min(90%, 36rem);
+  margin: 1rem auto 2rem;
+  padding: 1rem;
+  border: 1px solid #818181;
+  border-radius: 5px;
+  text-align: left;
+  white-space: pre-wrap;
+  background: var(--color-white);
+}
+
 .products-cards-container {
   display: flex;
   flex-wrap: wrap;
