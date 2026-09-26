@@ -12,8 +12,8 @@
     "jsr:@std/net@^1.0.6": "1.0.6",
     "jsr:@std/path@^1.1.6": "1.1.6",
     "jsr:@std/streams@^1.1.2": "1.1.2",
-    "npm:@greenwood/cli@~0.35.0-alpha.1": "0.35.0-alpha.1",
-    "npm:@greenwood/plugin-import-raw@0.35.0-alpha.1": "0.35.0-alpha.1_@greenwood+cli@0.35.0-alpha.1",
+    "npm:@greenwood/cli@~0.35.0-alpha.2": "0.35.0-alpha.2_@rollup+wasm-node@4.62.3",
+    "npm:@greenwood/plugin-import-raw@0.35.0-alpha.2": "0.35.0-alpha.2_@greenwood+cli@0.35.0-alpha.2_@rollup+wasm-node@4.62.3",
     "npm:@jsr/std__assert@1.0.19": "1.0.19",
     "npm:@rollup/wasm-node@4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
@@ -69,12 +69,13 @@
     }
   },
   "npm": {
-    "@greenwood/cli@0.35.0-alpha.1": {
-      "integrity": "sha512-TEjiZ46Uh0XBgQrLqbVJrNAk1lnTzhoZfEK2mE2caEc3BN9tqlgQMTaEQNQ8jiyUgMNeK9ibP65AcuzRqJWNPA==",
+    "@greenwood/cli@0.35.0-alpha.2_@rollup+wasm-node@4.62.3": {
+      "integrity": "sha512-JUkF9och0922gulUSPwuf52gGhdQP/JkkensfB/f1EfgCR8p6WxWMKtmXuLBGMrSTcmhe73U1LXyYLwsscxzqg==",
       "dependencies": [
         "@rollup/plugin-commonjs",
         "@rollup/plugin-node-resolve",
         "@rollup/plugin-terser",
+        "@rollup/wasm-node",
         "acorn",
         "acorn-walk",
         "amaro",
@@ -88,10 +89,13 @@
         "rollup",
         "wc-compiler"
       ],
+      "optionalPeers": [
+        "@rollup/wasm-node"
+      ],
       "bin": true
     },
-    "@greenwood/plugin-import-raw@0.35.0-alpha.1_@greenwood+cli@0.35.0-alpha.1": {
-      "integrity": "sha512-KlxKfX8NAkDHBJac3WoO5H2rx7MyraIZvCETxIbk5wlFkpFFM+xhw3dIFH3o0Sjb4Q4Blhvf9pDfUTe+/S5u1A==",
+    "@greenwood/plugin-import-raw@0.35.0-alpha.2_@greenwood+cli@0.35.0-alpha.2_@rollup+wasm-node@4.62.3": {
+      "integrity": "sha512-0yz8Zh9kcWXlgz5uKYV6VdzTDoPQSSuQjX4JMjbVXQLBifRE9wM2RjAPJmIaBLH86r0qNFScjOEUvHp0nDtovg==",
       "dependencies": [
         "@greenwood/cli",
         "node-html-parser"
@@ -1298,8 +1302,8 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@greenwood/cli@~0.35.0-alpha.1",
-        "npm:@greenwood/plugin-import-raw@0.35.0-alpha.1",
+        "npm:@greenwood/cli@~0.35.0-alpha.2",
+        "npm:@greenwood/plugin-import-raw@0.35.0-alpha.2",
         "npm:@jsr/std__assert@1.0.19",
         "npm:@rollup/wasm-node@4.62.3",
         "npm:@types/node@^24.12.0",

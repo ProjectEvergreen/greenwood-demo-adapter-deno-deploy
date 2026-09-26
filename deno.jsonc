@@ -2,7 +2,7 @@
 {
   "preferPackageJson": true,
   "deploy": {
-    "install": "deno ci && deno task patch",
+    "install": "deno ci",
     "build": "deno task build",
     "runtime": {
       "type": "dynamic",

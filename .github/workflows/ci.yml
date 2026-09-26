@@ -13,10 +13,7 @@ jobs:
           deno-version: v2.x # Latest stable Deno
           cache: true # Cache dependencies between runs
 
-      - run: deno ci && deno task patch
-
+      - run: deno ci
       - run: deno task format:check && deno task lint && deno check --unstable-tsgo
-
       - run: deno task test
-
       - run: deno task build
