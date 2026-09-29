@@ -21,8 +21,8 @@
     "SSR"
   ],
   "scripts": {
-    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --import npm:@greenwood/cli/register/deno ./node_modules/@greenwood/cli/src/bin.js develop",
-    "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno ./node_modules/@greenwood/cli/src/bin.js build",
+    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --import npm:@greenwood/cli/register/deno npm:@greenwood/cli develop",
+    "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build",
     "serve": "greenwood serve",
     "format": "deno fmt",
     "format:check": "deno fmt --check",
