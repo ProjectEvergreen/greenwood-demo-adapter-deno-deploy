@@ -5,6 +5,7 @@ import type { Config } from "@greenwood/cli";
 
 export default {
   useTsc: true,
+  isolation: true,
   plugins: [
     greenwoodPluginImportText(),
     greenwoodPluginRendererLit(),
