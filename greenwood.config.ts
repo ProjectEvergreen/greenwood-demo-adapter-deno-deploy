@@ -5,7 +5,6 @@ import type { Config } from "@greenwood/cli";
 export default {
   plugins: [
     greenwoodPluginImportRaw(),
-    // TODO: do we even need static?
-    greenwoodPluginAdapterDenoDeploy({ static: true }),
+    greenwoodPluginAdapterDenoDeploy({ serveStatic: true }),
   ],
 } satisfies Config;

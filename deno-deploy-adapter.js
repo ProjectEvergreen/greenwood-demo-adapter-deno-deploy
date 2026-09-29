@@ -3,43 +3,37 @@ import { getDynamicPages } from "@greenwood/cli/src/lib/graph-utils.js";
 
 const ADAPTER_OUTPUT_DIR = ".deno-deploy";
 
-function generateServer(apiRoutes, dynamicPages, outputDir, serveStatic) {
+function generateServer(compilation, serveStatic) {
+  const { outputDir } = compilation.context;
+  const { basePath } = compilation.config;
+  const dynamicPages = getDynamicPages(compilation);
   const imports = [];
   const routes = [];
 
-  const addRoute = ({ outputHref, route, segment }, type, index) => {
+  const addRoute = ({ id, outputHref, route, segment }, type, index) => {
     const handlerAlias = `$handler${index}`;
-    const outputPath = outputHref.replace(outputDir.href, "");
-    const pathname = segment?.pathname ?? route;
+    const outputPath = type === "api" ? `api/${id}.js` : outputHref.replace(outputDir.href, "");
+    const pathname = segment ? `${basePath}${segment.pathname}` : route;
 
-    imports.push(
-      `import { handler as ${handlerAlias} } from "../public/${outputPath}";`,
-    );
+    imports.push(`import { handler as ${handlerAlias} } from "../public/${outputPath}";`);
     routes.push(
-      `  { pattern: new URLPattern({ pathname: ${
-        JSON.stringify(pathname)
-      } }), handler: ${handlerAlias}, type: "${type}", hasParams: ${
-        Boolean(segment)
-      } },`,
+      `  { pattern: new URLPattern({ pathname: ${JSON.stringify(pathname)} }), handler: ${handlerAlias}, type: "${type}", hasParams: ${Boolean(segment)} },`,
     );
   };
 
   dynamicPages.forEach((page, index) => addRoute(page, "page", index));
-  [...apiRoutes.values()].forEach((api, index) => {
+
+  [...compilation.manifest.apis.values()].forEach((api, index) => {
     addRoute(api, "api", dynamicPages.length + index);
   });
 
-  // UPSTREAM NOTE: Deno Deploy runtime configuration is either static or dynamic. Once a
-  // Greenwood project has API routes and uses a dynamic entrypoint, that entrypoint receives
-  // every request and must also serve the static build output. Keep this fallback optional for
-  // API-only projects, which otherwise do not need the @std/http runtime dependency.
   const staticImport = serveStatic
-    ? `// deno-lint-ignore no-import-prefix
-import { serveDir } from "jsr:@std/http@1.1.3/file-server";`
+    ? 'import { serveDir } from "jsr:@std/http@1.1.3/file-server";'
     : "";
   const fallback = serveStatic
     ? `return serveDir(request, {
     fsRoot: "./public",
+    urlRoot: ${JSON.stringify(basePath.replace(/^\//, ""))},
     quiet: true,
     showDirListing: false,
   });`
@@ -67,8 +61,7 @@ Deno.serve(async (request) => {
     }
   }
 
-  // TODO: handle base path
-  if (url.pathname.startsWith("/api/")) {
+  if (url.pathname.startsWith(${JSON.stringify(`${basePath}/api/`)})) {
     return Response.json({ error: "API route not found" }, { status: 404 });
   }
 
@@ -78,32 +71,19 @@ Deno.serve(async (request) => {
 }
 
 async function denoDeployAdapter(compilation, options) {
-  const { static: serveStatic = true } = options;
-  const { outputDir, projectDirectory } = compilation.context;
-  const dynamicPages = getDynamicPages(compilation);
-  const adapterOutputUrl = new URL(
-    `./${ADAPTER_OUTPUT_DIR}/`,
-    projectDirectory,
-  );
+  const { serveStatic = true } = options;
+  const { projectDirectory } = compilation.context;
+  const adapterOutputUrl = new URL(`./${ADAPTER_OUTPUT_DIR}/`, projectDirectory);
 
   await fs.rm(adapterOutputUrl, { recursive: true, force: true });
   await fs.mkdir(adapterOutputUrl, { recursive: true });
   await fs.writeFile(
     new URL("./server.js", adapterOutputUrl),
-    generateServer(
-      compilation.manifest.apis,
-      dynamicPages,
-      outputDir,
-      serveStatic,
-    ),
+    generateServer(compilation, serveStatic),
   );
 }
 
-/**
- * @type {(options?: { static?: boolean }) => [
- *   import("@greenwood/cli").RollupPlugin
- * ]}
- */
+/** @type {import('./deno-deploy.d.ts').DenoDeployAdapter} */
 const greenwoodPluginAdapterDenoDeploy = (options = {}) => [
   {
     type: "adapter",
