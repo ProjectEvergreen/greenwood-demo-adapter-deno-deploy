@@ -12,12 +12,20 @@ function generateServer(compilation, serveStatic) {
 
   const addRoute = ({ id, outputHref, route, segment }, type, index) => {
     const handlerAlias = `$handler${index}`;
-    const outputPath = type === "api" ? `api/${id}.js` : outputHref.replace(outputDir.href, "");
+    const outputPath = type === "api"
+      ? `api/${id}.js`
+      : outputHref.replace(outputDir.href, "");
     const pathname = segment ? `${basePath}${segment.pathname}` : route;
 
-    imports.push(`import { handler as ${handlerAlias} } from "../public/${outputPath}";`);
+    imports.push(
+      `import { handler as ${handlerAlias} } from "../public/${outputPath}";`,
+    );
     routes.push(
-      `  { pattern: new URLPattern({ pathname: ${JSON.stringify(pathname)} }), handler: ${handlerAlias}, type: "${type}", hasParams: ${Boolean(segment)} },`,
+      `  { pattern: new URLPattern({ pathname: ${
+        JSON.stringify(pathname)
+      } }), handler: ${handlerAlias}, type: "${type}", hasParams: ${
+        Boolean(segment)
+      } },`,
     );
   };
 
@@ -73,7 +81,10 @@ Deno.serve(async (request) => {
 async function denoDeployAdapter(compilation, options) {
   const { serveStatic = true } = options;
   const { projectDirectory } = compilation.context;
-  const adapterOutputUrl = new URL(`./${ADAPTER_OUTPUT_DIR}/`, projectDirectory);
+  const adapterOutputUrl = new URL(
+    `./${ADAPTER_OUTPUT_DIR}/`,
+    projectDirectory,
+  );
 
   await fs.rm(adapterOutputUrl, { recursive: true, force: true });
   await fs.mkdir(adapterOutputUrl, { recursive: true });

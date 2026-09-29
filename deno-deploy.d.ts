@@ -5,7 +5,9 @@ export type DenoDeployAdapterOptions = {
   serveStatic?: boolean;
 };
 
-export type DenoDeployAdapter = (options?: DenoDeployAdapterOptions) => [AdapterPlugin];
+export type DenoDeployAdapter = (
+  options?: DenoDeployAdapterOptions,
+) => [AdapterPlugin];
 
 declare module "@greenwood/plugin-adapter-deno-deploy" {
   export const greenwoodPluginAdapterDenoDeploy: DenoDeployAdapter;
