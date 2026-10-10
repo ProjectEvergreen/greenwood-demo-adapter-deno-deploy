@@ -34,11 +34,12 @@
     "diff": "deno run --allow-read --allow-env --allow-run=git patch.ts --diff"
   },
   "dependencies": {
+    "@greenwood/plugin-adapter-deno-deploy": "0.35.0-alpha.3",
     "wc-compiler": "^0.22.2"
   },
   "devDependencies": {
-    "@greenwood/cli": "~0.35.0-alpha.2",
-    "@greenwood/plugin-import-raw": "0.35.0-alpha.2",
+    "@greenwood/cli": "~0.35.0-alpha.3",
+    "@greenwood/plugin-import-raw": "0.35.0-alpha.3",
     "@rollup/wasm-node": "4.62.3",
     "@std/assert": "npm:@jsr/std__assert@1.0.19",
     "@types/node": "^24.12.0"
