@@ -21,7 +21,7 @@
     "SSR"
   ],
   "scripts": {
-    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --import npm:@greenwood/cli/register/deno npm:@greenwood/cli develop",
+    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --deny-ffi --import npm:@greenwood/cli/register/deno npm:@greenwood/cli develop",
     "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build",
     "serve": "greenwood serve",
     "format": "deno fmt",
@@ -29,19 +29,17 @@
     "lint": "deno lint",
     "lint:fix": "deno lint --fix",
     "test": "deno test",
-    "test:watch": "deno test --watch",
-    "patch": "deno run --allow-read --allow-write patch.ts",
-    "diff": "deno run --allow-read --allow-env --allow-run=git patch.ts --diff"
+    "test:watch": "deno test --watch"
   },
   "dependencies": {
-    "@greenwood/plugin-adapter-deno-deploy": "0.35.0-alpha.3",
+    "@greenwood/plugin-adapter-deno-deploy": "0.35.0-alpha.6",
     "wc-compiler": "^0.22.2"
   },
   "devDependencies": {
-    "@greenwood/cli": "~0.35.0-alpha.3",
-    "@greenwood/plugin-import-raw": "0.35.0-alpha.3",
+    "@greenwood/cli": "~0.35.0-alpha.6",
     "@rollup/wasm-node": "4.62.3",
     "@std/assert": "npm:@jsr/std__assert@1.0.19",
-    "@types/node": "^24.12.0"
+    "@types/node": "^24.12.0",
+    "@greenwood/plugin-import-text": "0.35.0-alpha.6"
   }
 }

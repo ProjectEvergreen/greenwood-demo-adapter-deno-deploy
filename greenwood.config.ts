@@ -1,10 +1,10 @@
 import { greenwoodPluginAdapterDenoDeploy } from "@greenwood/plugin-adapter-deno-deploy";
-import { greenwoodPluginImportRaw } from "@greenwood/plugin-import-raw";
+import { greenwoodPluginImportText } from "@greenwood/plugin-import-text";
 import type { Config } from "@greenwood/cli";
 
 export default {
   plugins: [
-    greenwoodPluginImportRaw(),
+    greenwoodPluginImportText(),
     greenwoodPluginAdapterDenoDeploy({ serveStatic: true }),
   ],
 } satisfies Config;
