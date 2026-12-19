@@ -18,7 +18,7 @@
     "npm:@jsr/std__assert@1.0.19": "1.0.19",
     "npm:@rollup/wasm-node@4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
-    "npm:wc-compiler@~0.22.2": "0.22.3"
+    "npm:wc-compiler@0.24": "0.24.0"
   },
   "jsr": {
     "@std/cli@1.0.32": {
@@ -88,7 +88,7 @@
         "livereload",
         "node-html-parser",
         "rollup",
-        "wc-compiler@0.24.0"
+        "wc-compiler"
       ],
       "optionalPeers": [
         "@rollup/wasm-node"
@@ -1283,18 +1283,6 @@
     "vary@1.1.2": {
       "integrity": "sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg=="
     },
-    "wc-compiler@0.22.3": {
-      "integrity": "sha512-bXBgjRVuZT3oh0B+Tok00lSWZ0/Wd2LUzWP2W0Gj0mOmYLHm7w/iRzBTFQRkCKs+bg4liyqR+TZMUdvlG82dRw==",
-      "dependencies": [
-        "@projectevergreen/acorn-jsx-esm",
-        "acorn",
-        "acorn-walk",
-        "astring",
-        "parse5",
-        "signal-polyfill",
-        "sucrase"
-      ]
-    },
     "wc-compiler@0.24.0": {
       "integrity": "sha512-D1hHTdu+OJn3+ZQy3wuRjWMN2dr0u9PXSkwXiPRRFYeG+S4wl96KAI1PjzdYkjDicyIORGbifEdV/IZP1Bk0wg==",
       "dependencies": [
@@ -1326,7 +1314,7 @@
         "npm:@jsr/std__assert@1.0.19",
         "npm:@rollup/wasm-node@4.62.3",
         "npm:@types/node@^24.12.0",
-        "npm:wc-compiler@~0.22.2"
+        "npm:wc-compiler@0.24"
       ]
     }
   }
