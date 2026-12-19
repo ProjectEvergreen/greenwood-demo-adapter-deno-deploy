@@ -17,10 +17,12 @@ export async function getBody(
   const { title, thumbnail } = product;
 
   return html`
-    <app-card
-      title="${title}"
-      thumbnail="${thumbnail}"
-    ></app-card>
+    <div class="products-cards-container">
+      <app-card
+        title="${title}"
+        thumbnail="${thumbnail}"
+      ></app-card>
+    </div>
   `;
 }
 

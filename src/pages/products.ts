@@ -8,16 +8,18 @@ export async function getBody() {
   const products = await getProducts();
 
   return html`
-    ${products.map((product, idx) => {
-      const { title, thumbnail, id } = product;
+    <div class="products-cards-container">
+      ${products.map((product, idx) => {
+        const { title, thumbnail, id } = product;
 
-      return html`
-        <app-card
-          id="${id}"
-          title="${idx + 1}) ${title}"
-          thumbnail="${thumbnail}"
-        ></app-card>
-      `;
-    })}
+        return html`
+          <app-card
+            id="${id}"
+            title="${idx + 1}) ${title}"
+            thumbnail="${thumbnail}"
+          ></app-card>
+        `;
+      })}
+    </div>
   `;
 }
