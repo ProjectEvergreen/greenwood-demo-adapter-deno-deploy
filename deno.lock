@@ -13,10 +13,10 @@
     "jsr:@std/path@^1.1.6": "1.1.6",
     "jsr:@std/streams@^1.1.2": "1.1.2",
     "npm:@greenwood/cli@0.35": "0.35.0_@rollup+wasm-node@4.62.3",
-    "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0": "0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3",
-    "npm:@greenwood/plugin-import-text@0.35.0": "0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3",
+    "npm:@greenwood/plugin-adapter-deno-deploy@0.35": "0.35.0_@greenwood+cli@0.35.0",
+    "npm:@greenwood/plugin-import-text@0.35": "0.35.0_@greenwood+cli@0.35.0",
     "npm:@jsr/std__assert@1.0.19": "1.0.19",
-    "npm:@rollup/wasm-node@4.62.3": "4.62.3",
+    "npm:@rollup/wasm-node@^4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
     "npm:wc-compiler@0.24": "0.24.0"
   },
@@ -95,13 +95,13 @@
       ],
       "bin": true
     },
-    "@greenwood/plugin-adapter-deno-deploy@0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3": {
+    "@greenwood/plugin-adapter-deno-deploy@0.35.0_@greenwood+cli@0.35.0": {
       "integrity": "sha512-hG8AyfE1HpkKD4p4rIUyF2mY5zIrG86IuyGap2Z0j9v93Lqv0v2sy8rlB/QkzAE5xRzsycsYfuUfzVt/YVVQtw==",
       "dependencies": [
         "@greenwood/cli"
       ]
     },
-    "@greenwood/plugin-import-text@0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3": {
+    "@greenwood/plugin-import-text@0.35.0_@greenwood+cli@0.35.0": {
       "integrity": "sha512-EdjeQAF1vgOOPatLIAFKyqVPa07WknaproMAwi0ffhThXQEIVHjB6Da0Wi+MtD89SEYscaG/0Dkf4vnG1QPM4w==",
       "dependencies": [
         "@greenwood/cli",
@@ -1309,10 +1309,10 @@
     "packageJson": {
       "dependencies": [
         "npm:@greenwood/cli@0.35",
-        "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0",
-        "npm:@greenwood/plugin-import-text@0.35.0",
+        "npm:@greenwood/plugin-adapter-deno-deploy@0.35",
+        "npm:@greenwood/plugin-import-text@0.35",
         "npm:@jsr/std__assert@1.0.19",
-        "npm:@rollup/wasm-node@4.62.3",
+        "npm:@rollup/wasm-node@^4.62.3",
         "npm:@types/node@^24.12.0",
         "npm:wc-compiler@0.24"
       ]
