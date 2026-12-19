@@ -1,20 +1,21 @@
-import '../components/card.js';
-import { getProducts } from '../services/products.js';
+import "../components/card/card.ts";
+import { getProducts } from "../services/products.ts";
 
 export default class ProductsPage extends HTMLElement {
   async connectedCallback() {
     const products = await getProducts();
     const html = products.map((product) => {
-      const { title, thumbnail } = product;
+      const { id, title, thumbnail } = product;
 
       return `
         <app-card
+          id="${id}"
           title="${title}"
           thumbnail="${thumbnail}"
         >
         </app-card>
       `;
-    }).join('');
+    }).join("");
 
     this.innerHTML = `
       <h2>SSR Page (w/ WCC)</h2>

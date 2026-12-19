@@ -1,7 +1,7 @@
 {
   "name": "greenwood-demo-adapter-deno-deploy",
   "version": "1.0.0",
-  "description": "A demonstration repo for deploying a full-stack Greenwood app with Deno and Deploy",
+  "description": "A demonstration repo for deploying a full-stack Greenwood app with Deno and Deno Deploy",
   "homepage": "https://github.com/ProjectEvergreen/greenwood-demo-adapter-deno-deploy#readme",
   "author": "Owen Buckley <owen@thegreenhouse.io>",
   "license": "ISC",
@@ -21,14 +21,25 @@
     "SSR"
   ],
   "scripts": {
-    "clean": "rimraf public .greenwood .vercel",
-    "dev": "greenwood develop",
-    "build": "greenwood build",
-    "serve": "greenwood build && greenwood serve",
-    "start": "npm run serve"
+    "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --deny-ffi --import npm:@greenwood/cli/register/deno npm:@greenwood/cli develop",
+    "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build",
+    "serve": "greenwood serve",
+    "format": "deno fmt",
+    "format:check": "deno fmt --check",
+    "lint": "deno lint",
+    "lint:fix": "deno lint --fix",
+    "test": "deno test",
+    "test:watch": "deno test --watch"
+  },
+  "dependencies": {
+    "@greenwood/plugin-adapter-deno-deploy": "0.35.0",
+    "wc-compiler": "^0.22.2"
   },
   "devDependencies": {
-    "@greenwood/cli": "~0.30.0-alpha.6",
-    "rimraf": "^5.0.0"
+    "@greenwood/cli": "~0.35.0",
+    "@greenwood/plugin-import-text": "0.35.0",
+    "@rollup/wasm-node": "4.62.3",
+    "@std/assert": "npm:@jsr/std__assert@1.0.19",
+    "@types/node": "^24.12.0"
   }
 }

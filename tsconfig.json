@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "noImplicitAny": true,
+    "types": ["node"]
+  },
+  "exclude": [
+    "./public/",
+    "./greenwood/",
+    "node_modules",
+    "./patches/",
+    "./.deno-deploy/"
+  ]
+}

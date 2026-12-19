@@ -1,0 +1,19 @@
+// https://docs.deno.com/deploy/reference/builds/
+{
+  "preferPackageJson": true,
+  "deploy": {
+    "install": "deno ci",
+    "build": "deno task build",
+    "runtime": {
+      "type": "dynamic",
+      "entrypoint": "./.deno-deploy/server.js",
+      "cwd": "."
+    }
+  },
+  "exclude": [
+    ".deno-deploy/",
+    ".greenwood/",
+    "patches/",
+    "public/"
+  ]
+}
