@@ -11,8 +11,8 @@ export default class Counter extends HTMLElement {
   connectedCallback() {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
-      this.render();
     }
+    this.render();
   }
 
   render() {
