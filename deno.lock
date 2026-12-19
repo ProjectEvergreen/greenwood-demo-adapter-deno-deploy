@@ -12,9 +12,9 @@
     "jsr:@std/net@^1.0.6": "1.0.6",
     "jsr:@std/path@^1.1.6": "1.1.6",
     "jsr:@std/streams@^1.1.2": "1.1.2",
-    "npm:@greenwood/cli@~0.35.0-alpha.6": "0.35.0-alpha.6_@rollup+wasm-node@4.62.3",
-    "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0-alpha.6": "0.35.0-alpha.6_@greenwood+cli@0.35.0-alpha.6_@rollup+wasm-node@4.62.3",
-    "npm:@greenwood/plugin-import-text@0.35.0-alpha.6": "0.35.0-alpha.6_@greenwood+cli@0.35.0-alpha.6_@rollup+wasm-node@4.62.3",
+    "npm:@greenwood/cli@0.35": "0.35.0_@rollup+wasm-node@4.62.3",
+    "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0": "0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3",
+    "npm:@greenwood/plugin-import-text@0.35.0": "0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3",
     "npm:@jsr/std__assert@1.0.19": "1.0.19",
     "npm:@rollup/wasm-node@4.62.3": "4.62.3",
     "npm:@types/node@^24.12.0": "24.13.3",
@@ -70,8 +70,8 @@
     }
   },
   "npm": {
-    "@greenwood/cli@0.35.0-alpha.6_@rollup+wasm-node@4.62.3": {
-      "integrity": "sha512-82LDFVsvHDqlA/EO29gc9cc2rpUkArqBGzMRTvZHkRu3zQ1Ng72jZEeoOvV+MlDNaShzzFEbpQpuXr1LnNwa7w==",
+    "@greenwood/cli@0.35.0_@rollup+wasm-node@4.62.3": {
+      "integrity": "sha512-xQoCjw+qN4ngSjCiWC8X07+3bkJATCjJziZnS1AYPMDL0sjNudx2kXcXf/wVnGK5eKk75MJut94hi/ZRoCJpsg==",
       "dependencies": [
         "@rollup/plugin-commonjs",
         "@rollup/plugin-node-resolve",
@@ -95,14 +95,14 @@
       ],
       "bin": true
     },
-    "@greenwood/plugin-adapter-deno-deploy@0.35.0-alpha.6_@greenwood+cli@0.35.0-alpha.6_@rollup+wasm-node@4.62.3": {
-      "integrity": "sha512-k3xNemKOP2dK2aIPgEQeJ5y1sWQJ9EYT9g1JhY8UMdzqRutmQrAqKwzNcKzxRCR/LEdLvTPtE6IQRacSSqPRRQ==",
+    "@greenwood/plugin-adapter-deno-deploy@0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3": {
+      "integrity": "sha512-hG8AyfE1HpkKD4p4rIUyF2mY5zIrG86IuyGap2Z0j9v93Lqv0v2sy8rlB/QkzAE5xRzsycsYfuUfzVt/YVVQtw==",
       "dependencies": [
         "@greenwood/cli"
       ]
     },
-    "@greenwood/plugin-import-text@0.35.0-alpha.6_@greenwood+cli@0.35.0-alpha.6_@rollup+wasm-node@4.62.3": {
-      "integrity": "sha512-VMDWWrsbptmktf8f2E56zNUQdenzFlph7NdNZpMfCg1E5ilcdz1EMrt/F+vJ8LoT/TOtK+eK9ViJDDWS5ANWtw==",
+    "@greenwood/plugin-import-text@0.35.0_@greenwood+cli@0.35.0_@rollup+wasm-node@4.62.3": {
+      "integrity": "sha512-EdjeQAF1vgOOPatLIAFKyqVPa07WknaproMAwi0ffhThXQEIVHjB6Da0Wi+MtD89SEYscaG/0Dkf4vnG1QPM4w==",
       "dependencies": [
         "@greenwood/cli",
         "node-html-parser"
@@ -1320,9 +1320,9 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@greenwood/cli@~0.35.0-alpha.6",
-        "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0-alpha.6",
-        "npm:@greenwood/plugin-import-text@0.35.0-alpha.6",
+        "npm:@greenwood/cli@0.35",
+        "npm:@greenwood/plugin-adapter-deno-deploy@0.35.0",
+        "npm:@greenwood/plugin-import-text@0.35.0",
         "npm:@jsr/std__assert@1.0.19",
         "npm:@rollup/wasm-node@4.62.3",
         "npm:@types/node@^24.12.0",
