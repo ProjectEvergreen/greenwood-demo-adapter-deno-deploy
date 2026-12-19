@@ -1,7 +1,7 @@
-// Note: Deno LSP has issues with .css files
-// // @ts-expect-error - https://github.com/denoland/deno/issues/36583
-declare module "*?type=text" {
-  const text: string;
+// alias Signal to avoid name conflicts with the global Signal type
+// have to install signal-polyfill first party
+import { Signal as SignalInterface } from "signal-polyfill";
 
-  export default text;
+declare global {
+  const Signal: typeof SignalInterface;
 }

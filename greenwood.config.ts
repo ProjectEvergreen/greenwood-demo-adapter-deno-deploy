@@ -1,10 +1,11 @@
 import { greenwoodPluginAdapterDenoDeploy } from "@greenwood/plugin-adapter-deno-deploy";
-import { greenwoodPluginImportText } from "@greenwood/plugin-import-text";
+import { greenwoodPluginImportJsx } from "@greenwood/plugin-import-jsx";
 import type { Config } from "@greenwood/cli";
 
 export default {
+  prerender: true,
   plugins: [
-    greenwoodPluginImportText(),
+    greenwoodPluginImportJsx({ inferredObservability: true }),
     greenwoodPluginAdapterDenoDeploy({ serveStatic: true }),
   ],
 } satisfies Config;

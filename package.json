@@ -32,11 +32,13 @@
     "test:watch": "deno test --watch"
   },
   "dependencies": {
+    "signal-polyfill": "^0.2.2",
     "wc-compiler": "~0.24.0"
   },
   "devDependencies": {
     "@greenwood/cli": "~0.35.0",
     "@greenwood/plugin-adapter-deno-deploy": "~0.35.0",
+    "@greenwood/plugin-import-jsx": "0.35.0",
     "@greenwood/plugin-import-text": "~0.35.0",
     "@rollup/wasm-node": "^4.62.3",
     "@std/assert": "npm:@jsr/std__assert@1.0.19",
