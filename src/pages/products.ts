@@ -1,30 +1,25 @@
-import "../components/card/card.ts";
+import { html } from "lit";
 import { getProducts } from "../services/products.ts";
+import "../components/card/card.ts";
 
-export default class ProductsPage extends HTMLElement {
-  async connectedCallback() {
-    const products = await getProducts();
-    const html = products.map((product) => {
-      const { id, title, thumbnail } = product;
+export const isolation = true;
 
-      return `
-        <app-card
-          id="${id}"
-          title="${title}"
-          thumbnail="${thumbnail}"
-        >
-        </app-card>
-      `;
-    }).join("");
+export async function getBody() {
+  const products = await getProducts();
 
-    this.innerHTML = `
-      <h2>SSR Page (w/ WCC)</h2>
-      <p>This is an example of a Greenwood SSR page route server-rendering Web Components; the same Card component used for the Fragments API demo on the home page in fact!  Greenwood is also statically bundling the share template (written in HTML) so that you can still share page templates even within SSR pages.</p>
+  return html`
+    <div class="products-cards-container">
+      ${products.map((product, idx) => {
+        const { title, thumbnail, id } = product;
 
-      <h3>List of Products: ${products.length}</h3>
-      <div class="products-cards-container">
-        ${html}
-      </div>
-    `;
-  }
+        return html`
+          <app-card
+            id="${id}"
+            title="${idx + 1}) ${title}"
+            thumbnail="${thumbnail}"
+          ></app-card>
+        `;
+      })}
+    </div>
+  `;
 }

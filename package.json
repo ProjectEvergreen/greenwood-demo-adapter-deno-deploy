@@ -32,14 +32,20 @@
     "test:watch": "deno test --watch"
   },
   "dependencies": {
+    "@lit-labs/ssr": "^4.1.0",
+    "@lit-labs/ssr-client": "^1.1.8",
+    "@lit-labs/ssr-dom-shim": "^1.6.0",
+    "lit": "^3.3.3",
     "wc-compiler": "~0.24.0"
   },
   "devDependencies": {
     "@greenwood/cli": "~0.35.0",
     "@greenwood/plugin-adapter-deno-deploy": "~0.35.0",
     "@greenwood/plugin-import-text": "~0.35.0",
+    "@greenwood/plugin-renderer-lit": "~0.35.0",
     "@rollup/wasm-node": "^4.62.3",
     "@std/assert": "npm:@jsr/std__assert@1.0.19",
-    "@types/node": "^24.12.0"
+    "@types/node": "^24.12.0",
+    "typescript": "^6.0.3"
   }
 }
